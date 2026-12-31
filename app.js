@@ -6,3 +6,16 @@ function renderQuestions(){const root=$('questions');root.replaceChildren();for(
 for(const [name,desc] of Object.entries({EMEET:'Tìm hiểu giải pháp EMEET',SnetUni:'Tìm hiểu giải pháp SnetUni',Kenhweb:'Tìm hiểu giải pháp Kenhweb'})){const b=document.createElement('button');b.className='card';const title=document.createElement('strong'), detail=document.createElement('span');title.textContent=name;detail.textContent=desc+' →';b.append(title,detail);b.onclick=()=>openChat(name);$('cards').append(b)}select.addEventListener('change',renderQuestions);launcher.onclick=()=>panel.hidden?openChat():closeChat();$('start').onclick=()=>openChat();$('minimize').onclick=closeChat;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closeChat()});renderQuestions();
 
 
+
+// Follow the visible area when the software keyboard resizes the viewport.
+function fitChat() {
+  const view = window.visualViewport;
+  const height = view ? view.height : window.innerHeight;
+  panel.style.setProperty('--chat-height', height + 'px');
+  panel.style.setProperty('--chat-top', (view ? view.offsetTop : 0) + 'px');
+  panel.classList.toggle('compact', height < 450);
+}
+window.visualViewport?.addEventListener('resize', fitChat);
+window.visualViewport?.addEventListener('scroll', fitChat);
+window.addEventListener('resize', fitChat);
+fitChat();
